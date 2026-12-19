@@ -41,14 +41,76 @@
 
    *(на macOS/Linux может использоваться команда `python3`)*
 
-2. Установите зависимость:
+Создать изолированное окружение Python для работы со скриптом `redact_medical_pdfs-v2.py`[cite: 241] проще всего через встроенный модуль **`venv`**.
 
-   ```bash
-   pip install pymupdf
-   ```
+### 1. Перейдите в папку с проектом
+Откройте терминал (PowerShell / CMD в Windows или Terminal в macOS/Linux) и перейдите в директорию, где лежат `redact_medical_pdfs-v2.py`[cite: 241], `requirements.txt`[cite: 243] и `custom_rules.json`[cite: 242]:
 
-   *(или `pip3 install pymupdf`)*
+```bash
+cd /путь/к/папке/проекта
+```
 
+### 2. Создайте виртуальное окружение
+* **Windows (PowerShell / CMD):**
+```powershell
+python -m venv .venv
+```
+* **macOS / Linux:**
+```bash
+python3 -m venv .venv
+```
+
+*(Если `python` / `python3` не найдены, проверьте установку Python 3.9+ и добавление его в `PATH`.)*
+
+### 3. Активируйте окружение
+* **Windows (PowerShell):**
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+  > Если PowerShell блокирует запуск скриптов, выполните для текущего окна: `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass`
+* **Windows (CMD):**
+```cmd
+.venv\Scripts\activate.bat
+```
+* **macOS / Linux:**
+```bash
+source .venv/bin/activate
+```
+
+После активации в начале строки приглашения появится префикс `(.venv)`.
+
+### 4. Установите зависимости и проверьте запуск
+```bash
+pip install --upgrade pip
+pip install -r requirements.txt
+```
+```bash
+pip install pymupdf
+```
+
+*(или `pip3 install pymupdf`)*
+
+
+Пример запуска после установки:
+```bash
+python redact_medical_pdfs-v2.py -i "./docs" -o "./output" --mode mask --recursive --config custom_rules.json
+```
+[cite: 241, 242]
+
+### 5. Выход из окружения
+Когда работа закончена:
+```bash
+deactivate
+```
+
+---
+
+### Альтернатива: `conda` (если уже установлен Anaconda/Miniconda)
+```bash
+conda create -n med_redact python=3.11 -y
+conda activate med_redact
+pip install -r requirements.txt
+```
 ---
 
 ## Использование

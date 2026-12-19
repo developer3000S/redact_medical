@@ -1,4 +1,7 @@
 # Зависимости для скрипта обезличивания медицинских PDF-документов
 # Установка: pip install -r requirements.txt
+# Для сборки PyMuPDF с исходников на macOS нужен SSL_CERT_FILE (certifi уже установлен через зависимости):
+# export SSL_CERT_FILE="$(.venv/bin/python -c 'import certifi; print(certifi.where())')"
 
+certifi
 PyMuPDF>=1.24.0
